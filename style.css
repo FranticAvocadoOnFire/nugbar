@@ -1,0 +1,131 @@
+/* nugbar default theme: floating black pill, blue outline (after the
+ * reference screenshot). Override anything in ~/.config/nugbar/style.css */
+
+/* The layer surface matches the pill's box; keep everything outside it transparent. */
+window.nugbar-window {
+  background: transparent;
+}
+
+.bar {
+  background: rgba(4, 7, 10, 0.94);
+  border: 2px solid #0f8dff;
+  /* NOTE: GTK fails to clip the background when the radius vastly exceeds
+   * the box height (999px drew square corners). Keep this <= height/2;
+   * nugbar generates the exact radius from config height at startup. */
+  border-radius: 19px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  color: #eef3f6;
+}
+
+/* Inner row (left/right groups); the .bar overlay behind it draws the pill. */
+.bar-inner {
+  padding: 0 14px;
+}
+
+/* --------------------------------------------------------------- left side */
+
+button.gem {
+  color: #35a5ff;
+  font-size: 15px;
+  padding: 2px 2px;
+}
+
+.win-class {
+  font-size: 9px;
+  letter-spacing: 0.4px;
+  color: #8d99a3;
+}
+.win-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pill-group {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 12px; /* <= half its height; 999px breaks GTK corner clipping */
+  padding: 3px 10px;
+}
+.stat {
+  font-size: 11px;
+  color: #aeb9c2;
+}
+.media-label {
+  font-size: 12px;
+  color: #dfe8ee;
+}
+
+/* ------------------------------------------------------------ workspaces */
+
+/* Fixed geometry for every state: changing font-size/padding between
+ * states made the row re-layout (dots visibly shifting sideways) when
+ * the active workspace changed. Only colour/background may differ. */
+button.ws-dot {
+  background: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 10px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.28);
+  padding: 0;
+  min-width: 20px;
+  min-height: 20px;
+}
+button.ws-dot.occupied {
+  color: rgba(255, 255, 255, 0.65);
+}
+button.ws-dot.active {
+  background: rgba(15, 141, 255, 0.22);
+  color: #4db2ff;
+}
+button.ws-dot:hover {
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------ right */
+
+.clock {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #eef3f6;
+  margin-right: 4px;
+}
+
+/* Flat icon buttons (GTK's default button chrome is far too chunky here). */
+button.bar-btn {
+  background: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 4px 6px;
+  min-width: 0;
+  min-height: 0;
+  color: #c9d4dd;
+  transition: background 120ms ease, color 120ms ease;
+}
+button.bar-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+}
+button.bar-btn:active {
+  background: rgba(15, 141, 255, 0.25);
+}
+button.bar-btn > image,
+button.bar-btn > box > image {
+  color: inherit;
+}
+
+/* Same armed-confirm treatment as nuglauncher's power buttons. */
+button.power.armed {
+  background: rgba(255, 90, 90, 0.28);
+  color: #ff9a9a;
+}
+
+tooltip {
+  background: #0a0f14;
+  border: 1px solid rgba(15, 141, 255, 0.45);
+  border-radius: 8px;
+  color: #dce6f7;
+}
