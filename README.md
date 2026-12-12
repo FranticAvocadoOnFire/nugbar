@@ -1,9 +1,7 @@
 # nugbar
 
 A floating pill status bar for Hyprland, written in Rust with GTK4 and
-`gtk4-layer-shell` — GreenNugget's own replacement for Waybar (the bar in
-the reference screenshot is a Quickshell bar; this recreates its layout
-and look in Rust).
+`gtk4-layer-shell` — GreenNugget's own replacement for Waybar
 
 Layout, left to right:
 
